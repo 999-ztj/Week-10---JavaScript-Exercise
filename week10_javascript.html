@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Exercises</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f9;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .box {
+      background: #fff;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: 0.2s;
+    }
+
+    .box:hover {
+      transform: translateY(-3px);
+    }
+
+    input {
+      padding: 8px;
+      margin: 6px 0;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    input:focus {
+      border-color: #4f8ef7;
+      outline: none;
+    }
+
+    button {
+      padding: 7px 14px;
+      margin-top: 5px;
+      border: none;
+      border-radius: 5px;
+      background: #1a1a2e;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #4f8ef7;
+    }
+
+    .output {
+      margin-top: 10px;
+      background: #eee;
+      padding: 8px;
+      border-radius: 5px;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    td {
+      padding: 6px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>JavaScript Exercises</h1>
+
+<!-- 1 -->
+<div class="box">
+  <h3>1. Variables</h3>
+  <button onclick="ex1()">Run</button>
+  <div class="output" id="out1"></div>
+</div>
+
+<!-- 2 -->
+<div class="box">
+  <h3>2. Name & ID</h3>
+  <input type="text" id="name" placeholder="Enter Name">
+  <input type="text" id="id" placeholder="Enter Student ID">
+  <button onclick="ex2()">Show</button>
+  <div class="output" id="out2"></div>
+</div>
+
+<!-- 3 -->
+<div class="box">
+  <h3>3. Grade Checker</h3>
+  <input type="number" id="marks" placeholder="Enter marks">
+  <button onclick="ex3()">Check</button>
+  <div class="output" id="out3"></div>
+</div>
+
+<!-- 4 -->
+<div class="box">
+  <h3>4. Day (Switch)</h3>
+  <input type="number" id="day" placeholder="1-7">
+  <button onclick="ex4()">Show Day</button>
+  <div class="output" id="out4"></div>
+</div>
+
+<!-- 5 -->
+<div class="box">
+  <h3>5. Images Loop</h3>
+  <button onclick="ex5()">Show</button>
+  <div id="out5"></div>
+</div>
+
+<!-- 6 -->
+<div class="box">
+  <h3>6. Table of 5</h3>
+  <button onclick="ex6()">Generate</button>
+  <div class="output" id="out6"></div>
+</div>
+
+<!-- 7 -->
+<div class="box">
+  <h3>7. Table (Alternate Rows)</h3>
+  <button onclick="ex7()">Show</button>
+  <div id="out7"></div>
+</div>
+
+<!-- 8 -->
+<div class="box">
+  <h3>8. Array Join</h3>
+  <button onclick="ex8()">Run</button>
+  <div class="output" id="out8"></div>
+</div>
+
+<!-- 9 -->
+<div class="box">
+  <h3>9. Sum & Product</h3>
+  <button onclick="ex9()">Calculate</button>
+  <div class="output" id="out9"></div>
+</div>
+
+<!-- 10 -->
+<div class="box">
+  <h3>10. Area</h3>
+  <input type="number" id="l" placeholder="Length">
+  <input type="number" id="b" placeholder="Breadth">
+  <button onclick="ex10()">Calculate</button>
+  <div class="output" id="out10"></div>
+</div>
+
+<!-- 11 -->
+<div class="box">
+  <h3>11. Array Add</h3>
+  <input type="text" id="val" placeholder="Enter value">
+  <button onclick="add()">Add</button>
+  <button onclick="show()">Show</button>
+  <div class="output" id="out11"></div>
+</div>
+
+<script>
+function ex1() {
+  var a = 10, b = 2.5, c = "Hello", d = true;
+  out1.innerHTML = a + ", " + b + ", " + c + ", " + d;
+}
+
+function ex2() {
+  out2.innerHTML = "Name: " + name.value + "<br>ID: " + id.value;
+}
+
+function ex3() {
+  var m = marks.value;
+  if (m >= 80) out3.innerHTML = "Distinction";
+  else if (m >= 60) out3.innerHTML = "First Division";
+  else if (m >= 50) out3.innerHTML = "Second Division";
+  else if (m >= 40) out3.innerHTML = "Third Division";
+  else out3.innerHTML = "Fail";
+}
+
+function ex4() {
+  var d = day.value;
+  var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  out4.innerHTML = days[d-1] || "Invalid";
+}
+
+function ex5() {
+  var html = "";
+  for (var i=1;i<=4;i++) {
+    html += "<img src='"+i+"image1.jpg' width='100' height='80' alt='Image "+i+"' style='margin:5px'>";
+  }
+  out5.innerHTML = html;
+}
+
+function ex6() {
+  var text = "";
+  for (var i=1;i<=10;i++) {
+    text += "5 x " + i + " = " + (5*i) + "<br>";
+  }
+  out6.innerHTML = text;
+}
+
+function ex7() {
+  var html = "<table border='1'>";
+  for (var i=1;i<=4;i++) {
+    var color = (i % 2 == 0) ? "#eee" : "#fff";
+    html += "<tr style='background:"+color+"'><td>"+i+"</td><td>Name "+i+"</td></tr>";
+  }
+  html += "</table>";
+  out7.innerHTML = html;
+}
+
+function ex8() {
+  var arr = ["Red","Green","White","Black"];
+  out8.innerHTML = arr.toString() + "<br>" + arr.join("+");
+}
+
+function ex9() {
+  var arr=[1,2,3,4,5,6];
+  var s=0,p=1;
+  for(var i=0;i<arr.length;i++){
+    s+=arr[i];
+    p*=arr[i];
+  }
+  out9.innerHTML = "Sum = "+s+"<br>Product = "+p;
+}
+
+function ex10() {
+  out10.innerHTML = "Area = " + (l.value * b.value);
+}
+
+var arr = [];
+function add(){
+  arr.push(val.value);
+  val.value="";
+}
+function show(){
+  out11.innerHTML = arr.join(", ");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Week 10 - JavaScript Exercises</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      background: #f4f6f9;
+    }
+
+    h1 { margin-bottom: 20px; }
+
+    .box {
+      background: white;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    button {
+      padding: 8px 14px;
+      background: #1a1a2e;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 8px;
+    }
+
+    .output {
+      margin-top: 10px;
+      padding: 10px;
+      background: #eef2ff;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    table {
+      border-collapse: collapse;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+
+    th {
+      background: #1a1a2e;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Week 10 - JavaScript Exercises</h1>
+
+<!-- EX1 -->
+<div class="box">
+  <h3>1. Variable Types</h3>
+  <p>Click the button to display different types of variables (number, string, boolean).</p>
+  <button onclick="runEx1()">Show Variables</button>
+  <div id="out1" class="output"></div>
+</div>
+
+<!-- EX2 -->
+<div class="box">
+  <h3>2. Enter Name and Student ID</h3>
+  <p>You will be asked to enter your name and ID. The result will appear in a popup.</p>
+  <button onclick="runEx2()">Start Input</button>
+</div>
+
+<!-- EX3 -->
+<div class="box">
+  <h3>3. Grade Checker</h3>
+  <p>Enter your marks (0&ndash;100) to see your division.</p>
+  Marks: <input type="number" id="marks">
+  <button onclick="runEx3()">Check Result</button>
+  <div id="out3" class="output"></div>
+</div>
+
+<!-- EX4 -->
+<div class="box">
+  <h3>4. Day Finder</h3>
+  <p>Enter a number from 1 to 7 to find the corresponding day.</p>
+  <button onclick="runEx4()">Enter Number</button>
+</div>
+
+<!-- EX5 -->
+<div class="box">
+  <h3>5. Display Images</h3>
+  <p>Shows 4 images using a loop (image1.jpg to image4.jpg).</p>
+  <button onclick="runEx5()">Show Images</button>
+  <div id="out5"></div>
+</div>
+
+<!-- EX6 -->
+<div class="box">
+  <h3>6. Multiplication Table of 5</h3>
+  <p>Displays multiplication table of 5 from 1 to 10.</p>
+  <button onclick="runEx6()">Generate Table</button>
+  <div id="out6" class="output"></div>
+</div>
+
+<!-- EX7 -->
+<div class="box">
+  <h3>7. Table with Alternate Row Colors</h3>
+  <p>Displays a table with alternating row colors.</p>
+  <button onclick="runEx7()">Show Table</button>
+  <div id="out7"></div>
+</div>
+
+<!-- EX8 -->
+<div class="box">
+  <h3>8. Array Join</h3>
+  <p>Shows different ways to join array elements.</p>
+  <button onclick="runEx8()">Run</button>
+</div>
+
+<!-- EX9 -->
+<div class="box">
+  <h3>9. Sum and Product</h3>
+  <p>Calculates sum and product of numbers in an array.</p>
+  <button onclick="runEx9()">Calculate</button>
+  <div id="out9" class="output"></div>
+</div>
+
+<!-- EX10 -->
+<div class="box">
+  <h3>10. Area of Rectangle</h3>
+  <p>Enter length and breadth in popup to calculate area.</p>
+  <button onclick="runEx10()">Calculate Area</button>
+</div>
+
+<!-- EX11 -->
+<div class="box">
+  <h3>11. Add Items to Array</h3>
+  <p>Add values to an array and display them.</p>
+  <button onclick="addToArray()">Add Item</button>
+  <button onclick="displayArray()">Display Items</button>
+  <div id="out11" class="output"></div>
+</div>
+
+<script>
+
+// EX1
+function runEx1() {
+  document.getElementById("out1").innerHTML =
+    "Number: 100<br>Float: 3.14<br>String: Hello<br>Boolean: true";
+}
+
+// EX2
+function runEx2() {
+  var name = prompt("Enter your name:");
+  var id = prompt("Enter your Student ID:");
+  alert("Name: " + name + "\nID: " + id);
+}
+
+// EX3
+function runEx3() {
+  var m = parseInt(document.getElementById("marks").value);
+  var result;
+
+  if (m >= 80) result = "Distinction";
+  else if (m >= 60) result = "First Division";
+  else if (m >= 50) result = "Second Division";
+  else if (m >= 40) result = "Third Division";
+  else result = "Fail";
+
+  document.getElementById("out3").innerHTML = result;
+}
+
+// EX4
+function runEx4() {
+  var n = parseInt(prompt("Enter number 1-7:"));
+  var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  alert(days[n-1] || "Invalid");
+}
+
+// EX5 (FIXED IMAGE NAMES)
+function runEx5() {
+  var html = "";
+  for (var i = 1; i <= 4; i++) {
+    html += `<img src="image${i}.jpg" width="120" style="margin:5px;">`;
+  }
+  document.getElementById("out5").innerHTML = html;
+}
+
+// EX6
+function runEx6() {
+  var text = "";
+  for (var i = 1; i <= 10; i++) {
+    text += "5 x " + i + " = " + (5*i) + "<br>";
+  }
+  document.getElementById("out6").innerHTML = text;
+}
+
+// EX7 (FIXED PROPER TABLE)
+function runEx7() {
+  var html = "<table>";
+  html += "<tr><th>S.N.</th><th>Name</th><th>Image</th></tr>";
+
+  for (var i = 1; i <= 4; i++) {
+    var color = (i % 2 == 0) ? "#e0f2fe" : "#ffffff";
+    html += `<tr style="background:${color}">
+              <td>${i}</td>
+              <td>Name ${i}</td>
+              <td>${i}.jpg</td>
+            </tr>`;
+  }
+
+  html += "</table>";
+  document.getElementById("out7").innerHTML = html;
+}
+
+// EX8
+function runEx8() {
+  var arr = ["Red","Green","White","Black"];
+  alert(arr.toString());
+  alert(arr.join());
+  alert(arr.join("+"));
+}
+
+// EX9
+function runEx9() {
+  var arr = [1,2,3,4,5,6];
+  var s=0, p=1;
+  for (var i=0;i<arr.length;i++){
+    s+=arr[i];
+    p*=arr[i];
+  }
+  document.getElementById("out9").innerHTML =
+    "Sum: "+s+" | Product: "+p;
+}
+
+// EX10
+function runEx10() {
+  var l = prompt("Enter length:");
+  var b = prompt("Enter breadth:");
+  alert("Area = " + (l*b));
+}
+
+// EX11
+var arr=[], x=0;
+
+function addToArray(){
+  arr[x]=prompt("Enter value:");
+  alert("Added at index "+x);
+  x++;
+}
+
+function displayArray(){
+  var text="";
+  for(var i=0;i<arr.length;i++){
+    text += "Element "+i+" = "+arr[i]+"<br>";
+  }
+  document.getElementById("out11").innerHTML=text;
+}
+
+</script>
+
+</body>
+</html>
